@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>นับสินค้าจากรูปภาพ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <span class="app-header__title">📦 นับสินค้าอัตโนมัติ</span>
+</header>
+
+<main class="app-main">
+
+  <!-- ===== หน้ากล้อง / ผลลัพธ์ ===== -->
+  <section id="view-camera" class="view">
+
+    <div id="stage-idle" class="stage">
+      <div class="capture-box" id="btnOpenCamera">
+        <div class="capture-box__icon">📷</div>
+        <div class="capture-box__label">แตะเพื่อถ่ายรูปสินค้า</div>
+      </div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+    </div>
+
+    <div id="stage-preview" class="stage hidden">
+      <div class="preview-wrap">
+        <img id="previewImg" alt="รูปที่ถ่าย">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--ghost" id="btnRetake">ถ่ายใหม่</button>
+        <button class="btn btn--primary" id="btnAnalyze">🔍 วิเคราะห์สินค้า</button>
+      </div>
+    </div>
+
+    <div id="stage-loading" class="stage hidden">
+      <div class="spinner"></div>
+      <div class="loading-text">กำลังวิเคราะห์รูปภาพ...</div>
+    </div>
+
+    <div id="stage-error" class="stage hidden">
+      <div class="error-box">
+        <div class="error-box__icon">⚠️</div>
+        <div class="error-box__text" id="errorText">เกิดข้อผิดพลาด</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--primary" id="btnErrorRetry">ลองใหม่อีกครั้ง</button>
+      </div>
+    </div>
+
+    <div id="stage-result" class="stage hidden">
+      <div class="result-total">
+        <div class="result-total__num" id="resultTotalNum">0</div>
+        <div class="result-total__label">ชิ้น รวมทั้งหมด</div>
+      </div>
+
+      <div class="result-list" id="resultList"></div>
+
+      <div class="result-note hidden" id="resultNote"></div>
+
+      <div class="btn-row">
+        <button class="btn btn--primary btn--full" id="btnDone">✅ บันทึกและถ่ายรูปต่อไป</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== หน้าประวัติ ===== -->
+  <section id="view-history" class="view hidden">
+    <div class="history-toolbar">
+      <span class="history-toolbar__title">ประวัติการนับสินค้า</span>
+      <button class="link-btn" id="btnClearHistory">ล้างทั้งหมด</button>
+    </div>
+    <div id="historyList" class="history-list"></div>
+    <div id="historyEmpty" class="empty-state hidden">
+      <div class="empty-state__icon">🗒️</div>
+      <div class="empty-state__text">ยังไม่มีประวัติการถ่ายรูป</div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="bottom-nav__item is-active" id="navCamera" data-view="camera">
+    <span class="bottom-nav__icon">📷</span>
+    <span class="bottom-nav__label">ถ่ายรูป</span>
+  </button>
+  <button class="bottom-nav__item" id="navHistory" data-view="history">
+    <span class="bottom-nav__icon">🗂️</span>
+    <span class="bottom-nav__label">ประวัติ</span>
+  </button>
+</nav>
+
+<!-- ===== Modal รายละเอียดประวัติ ===== -->
+<div id="historyModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <button class="modal-card__close" id="btnCloseModal">✕</button>
+    <img id="modalImg" class="modal-card__img" alt="รูปสินค้า">
+    <div class="modal-card__date" id="modalDate"></div>
+    <div class="result-total result-total--small">
+      <div class="result-total__num" id="modalTotalNum">0</div>
+      <div class="result-total__label">ชิ้น รวมทั้งหมด</div>
+    </div>
+    <div class="result-list" id="modalList"></div>
+    <button class="btn btn--ghost btn--full" id="btnDeleteEntry">🗑️ ลบรายการนี้</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
