@@ -34,11 +34,24 @@
 3. เปิดเบราว์เซอร์บนมือถือไปที่ `http://<IP คอมพิวเตอร์>:3000`
 4. แตะปุ่มถ่ายรูปเพื่อเปิดกล้อง ระบบจะย่อรูปให้เล็กลงก่อนส่งวิเคราะห์เพื่อความเร็วและประหยัดค่าใช้จ่าย API
 
+## Deploy บน Vercel
+
+โปรเจกต์นี้รองรับ Vercel แบบ zero-config อยู่แล้ว (ไม่ต้องมี `vercel.json`):
+
+1. Push โค้ดขึ้น GitHub แล้วนำ repo ไป Import ที่ [vercel.com/new](https://vercel.com/new)
+2. ที่หน้า Project Settings → **Environment Variables** ใส่:
+   - `OPENAI_API_KEY` = API key ของคุณ
+   - `OPENAI_MODEL` = `gpt-4o-mini` (ถ้าไม่ตั้งจะใช้ค่านี้เป็นค่าเริ่มต้นอยู่แล้ว)
+3. Deploy — Vercel จะสร้าง serverless function จากไฟล์ใน `api/analyze.js` โดยอัตโนมัติ และ serve เนื้อหาในโฟลเดอร์ `public/` เป็นหน้าเว็บหลัก
+4. ถ้าเจอ "Cannot GET /" แปลว่า deploy ก่อนหน้านี้ไม่มีโฟลเดอร์ `api/` หรือยังไม่ได้ตั้งค่า Environment Variables — redeploy อีกครั้งหลังตั้งค่าแล้ว
+
 ## โครงสร้างโปรเจกต์
 
-- `server.js` — Express server, endpoint `/api/analyze` เรียก OpenAI Vision (เก็บ key ฝั่งเซิร์ฟเวอร์)
+- `server.js` — Express server สำหรับรันในเครื่อง (`npm start`) endpoint `/api/analyze` เรียก OpenAI Vision
+- `api/analyze.js` — เวอร์ชัน serverless function ของ endpoint เดียวกัน สำหรับ deploy บน Vercel
+- `lib/analyzeImage.js` — โค้ดเรียก OpenAI Vision ที่ใช้ร่วมกันทั้งสองเวอร์ชันข้างบน
 - `public/` — หน้าเว็บแอป (HTML/CSS/JS ล้วน ไม่มี build step)
-- `.env` — เก็บ `OPENAI_API_KEY`, `OPENAI_MODEL`, `PORT` (ไม่ถูก commit ขึ้น git)
+- `.env` — เก็บ `OPENAI_API_KEY`, `OPENAI_MODEL`, `PORT` สำหรับรันในเครื่อง (ไม่ถูก commit ขึ้น git)
 
 ## หมายเหตุ
 
